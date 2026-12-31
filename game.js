@@ -384,7 +384,7 @@ renderer.setAnimationLoop(() => {
     d = Math.atan2(Math.sin(d), Math.cos(d));
     player.rotation.y += d * Math.min(1, dt * 12);
   }
-  if (playing && keys.has('Space') && player.position.y === 0) velocityY = 4.5;
+  if (playing && keys.has('Space') && player.position.y === 0) velocityY = 6.5;
   velocityY -= 12 * dt;
   player.position.y = Math.max(0, player.position.y + velocityY * dt);
   if (player.position.y === 0) velocityY = 0;

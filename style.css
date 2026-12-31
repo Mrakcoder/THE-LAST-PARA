@@ -1,0 +1,314 @@
+:root {
+    --text: #eef0ea;
+    --muted: #a7ada0;
+    --accent: #d9b15f;
+    --panel: rgba(10, 12, 11, .55)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #0b1220;
+    color: var(--text);
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    user-select: none
+}
+
+.hud {
+    position: fixed;
+    z-index: 5;
+    padding: 10px 16px;
+    background: var(--panel);
+    pointer-events: none;
+    text-shadow: 0 1px 2px #000
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+    border-left: 2px solid var(--accent)
+}
+
+.top-right {
+    top: 20px;
+    right: 20px
+}
+
+.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    width: 260px
+}
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    min-width: 160px;
+    text-align: right;
+    border-right: 2px solid var(--accent)
+}
+
+.label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .5px
+}
+
+#objective {
+    font-size: 20px;
+    font-weight: 500
+}
+
+#status {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.stats {
+    display: flex;
+    gap: 26px;
+    text-align: right
+}
+
+.stats b {
+    font-size: 28px;
+    font-variant-numeric: tabular-nums
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end
+}
+
+.row b {
+    font-size: 30px;
+    line-height: 1
+}
+
+.bar {
+    height: 4px;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, .18)
+}
+
+#health-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--text);
+    transition: width .2s
+}
+
+#ammo {
+    font-size: 38px;
+    font-variant-numeric: tabular-nums
+}
+
+#crosshair {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+    --c: var(--text);
+    background:
+        linear-gradient(var(--c), var(--c)) left center/7px 1.5px,
+        linear-gradient(var(--c), var(--c)) right center/7px 1.5px,
+        linear-gradient(var(--c), var(--c)) center top/1.5px 7px,
+        linear-gradient(var(--c), var(--c)) center bottom/1.5px 7px;
+    background-repeat: no-repeat
+}
+
+#crosshair.hit {
+    --c: var(--accent)
+}
+
+#crosshair.headshot {
+    --c: #ff5a4d
+}
+
+#event-feed {
+    position: fixed;
+    top: 62%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 20px;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity .25s;
+    pointer-events: none;
+    text-shadow: 0 1px 3px #000
+}
+
+#damage-overlay {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 140px 30px rgba(150, 20, 10, .8)
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 9, 8, .85)
+}
+
+.overlay.visible {
+    display: flex
+}
+
+.overlay h2 {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 700
+}
+
+.overlay p {
+    font-size: 22px;
+    color: var(--muted)
+}
+
+.overlay b {
+    color: var(--text)
+}
+
+.overlay button {
+    font: 700 20px 'Barlow Condensed', sans-serif;
+    padding: 10px 44px;
+    background: var(--accent);
+    color: #14120c;
+    border: 0;
+    cursor: pointer
+}
+
+@media (max-width:640px) {
+    .bottom-left {
+        width: 170px
+    }
+
+    .top-left {
+        display: none
+    }
+
+    .stats {
+        gap: 14px
+    }
+}
+
+/* ===== MILITARY THEME ===== */
+:root {
+    --text: #e4dfc4;
+    --muted: #a9a77f;
+    --accent: #c7a548;
+    --panel: rgba(38, 44, 26, .82);
+    --stencil: 'Black Ops One', Impact, sans-serif
+}
+
+.hud {
+    border: 1px solid #6c7044;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)
+}
+
+.top-left {
+    border-left: 4px solid var(--accent)
+}
+
+.bottom-right {
+    border-right: 4px solid var(--accent)
+}
+
+.label {
+    text-transform: uppercase;
+    letter-spacing: 2px
+}
+
+.stats b,
+.row b,
+#ammo,
+.overlay h2 {
+    font-family: var(--stencil);
+    font-weight: 400
+}
+
+.bar {
+    height: 10px;
+    background: #14170d;
+    border: 1px solid #6c7044
+}
+
+/* health bar split into segments */
+#health-fill {
+    background: repeating-linear-gradient(90deg, #9aa84f 0 20px, transparent 20px 23px)
+}
+
+#event-feed {
+    font-family: var(--stencil)
+}
+
+.overlay {
+    background: rgba(20, 24, 12, .92)
+}
+
+.overlay h2 {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 4px
+}
+
+.overlay button {
+    font-family: var(--stencil);
+    font-weight: 400;
+    text-transform: uppercase
+}
+
+/* start and pause menu (overrides the styles set by game.js) */
+body>div[style*="z-index: 100"] {
+    background: linear-gradient(rgba(18, 22, 11, .9), rgba(18, 22, 11, .94)),
+        repeating-linear-gradient(45deg, #3d4426 0 40px, #2c321c 40px 80px) !important;
+    color: var(--text) !important;
+    font-family: 'Barlow Condensed', sans-serif !important
+}
+
+body>div[style*="z-index: 100"] h1 {
+    font-family: var(--stencil);
+    font-weight: 400;
+    color: var(--text);
+    border-block: 3px double var(--accent);
+    padding: 8px 28px
+}
+
+body>div[style*="z-index: 100"] p {
+    color: var(--accent) !important;
+    text-transform: uppercase
+}
+
+body>div[style*="z-index: 100"] button {
+    font-family: var(--stencil) !important;
+    font-weight: 400 !important;
+    letter-spacing: 2px;
+    background: #3d4426 !important;
+    color: var(--text) !important;
+    border: 1px solid #8a8d58 !important;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)
+}
+
+body>div[style*="z-index: 100"] button:hover,
+body>div[style*="z-index: 100"] button:focus-visible {
+    background: var(--accent) !important;
+    color: #1b1f10 !important
+}

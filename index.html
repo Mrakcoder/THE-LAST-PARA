@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Special Forces</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Black+Ops+One&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="damage-overlay"></div>
+<div id="crosshair"></div>
+
+<section class="hud top-left">
+  <span class="label">Objective</span>
+  <div id="objective">Eliminate hostiles</div>
+  <small id="status">Loading…</small>
+</section>
+
+<section class="hud top-right stats">
+  <div><span class="label">Score</span><b id="score">0</b></div>
+  <div><span class="label">Kills</span><b id="kills">0</b></div>
+  <div><span class="label">Hostiles</span><b id="remaining">8</b></div>
+</section>
+
+<section class="hud bottom-left">
+  <div class="row"><span class="label">Health</span><b id="health-text">100</b></div>
+  <div class="bar"><div id="health-fill"></div></div>
+</section>
+
+<section class="hud bottom-right">
+  <span class="label">Rifle</span>
+  <b id="ammo">30 / 30</b>
+</section>
+
+<div id="event-feed"></div>
+
+<div id="victory-overlay" class="overlay">
+  <h2>Mission complete</h2>
+  <p>Score <b id="victory-score">0</b> · Headshots <b id="victory-headshots">0</b></p>
+  <button id="victory-restart">Play again</button>
+</div>
+
+<div id="gameover-overlay" class="overlay">
+  <h2>Mission failed </h2>
+  <h2>Koshish karte Raho</h2>
+  <p>Score <b id="gameover-score">0</b> · Hostiles left <b id="gameover-remaining">0</b></p>
+  <button id="gameover-restart">Retry</button>
+  
+</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

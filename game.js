@@ -453,6 +453,7 @@ menu.style.cssText = 'position:fixed;inset:0;z-index:100;display:flex;flex-direc
 menu.innerHTML = '<h1 style="margin:0 0 16px;font-size:clamp(32px,7vw,64px);letter-spacing:4px">THE LAST PARA</h1>';
 const note = document.createElement('p');
 note.textContent = 'Game dev in progress'; // change the text here
+note.textContent = 'A game by Aakash Kumar';
 note.style.cssText = 'margin:-10px 0 14px;font-size:18px;color:#d4a62f;letter-spacing:2px';
 menu.appendChild(note);
 function menuButton(label, action) {
